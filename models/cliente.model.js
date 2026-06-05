@@ -4,7 +4,7 @@ const clienteSchema = new mongoose.Schema({
 
   nombre: { 
     type: String, 
-    required: [true,'El nombre es obligatorio'] 
+    required: [true, 'se te olvidó ingresar el nombre']
     },
   
    email: { 
@@ -18,8 +18,8 @@ const clienteSchema = new mongoose.Schema({
         default: '000000',
         lowercase: true,
         trim: true,
-        minLength: 10,
-        maxLength: 10,
+        minLength: [10, 'ingresaste un telefono muy corto'],
+        maxLength: [10, 'ingresaste un telefono muy largo']
 
     }
 },{versionKey:false});
